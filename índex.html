@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAINEL LUAN XITER - FLUTUANTE</title>
+    <style>
+        :root { --main-color: #ff0000; --bg-dark: rgba(10, 10, 10, 0.9); }
+        body { margin: 0; font-family: sans-serif; background: #222; }
+        
+        /* Simulação do Painel Flutuante */
+        .floating-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            background: var(--bg-dark);
+            border: 2px solid var(--main-color);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            z-index: 9999;
+        }
+
+        h2 { color: #fff; font-size: 14px; text-align: center; margin-bottom: 15px; text-transform: uppercase; }
+        
+        .control-group { margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .label-row { display: flex; justify-content: space-between; color: #fff; font-size: 12px; margin-bottom: 5px; }
+
+        /* Botões Ativar/Desativar */
+        .switch-btn {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .off { background: #333; color: #888; }
+        .on { background: var(--main-color); color: white; box-shadow: 0 0 10px var(--main-color); }
+
+        /* Sliders Aumentar/Diminuir */
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: var(--main-color);
+        }
+
+        .footer { color: #555; font-size: 10px; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="floating-menu">
+    <h2>LUAN XITER 11.0 - FREE FIRE</h2>
+
+    <!-- AIMBOT SECTION -->
+    <div class="control-group">
+        <div class="label-row">
+            <span>AIMBOT AUTO-HEAD</span>
+            <span id="status-aim">DESATIVADO</span>
+        </div>
+        <button id="btn-aim" class="switch-btn off" onclick="toggle('aim')">ATIVAR</button>
+    </div>
+
+    <!-- HS ADJUST -->
+    <div class="control-group">
+        <div class="label-row">
+            <span>AUMENTAR % HS PESCOÇO</span>
+            <span id="val-hs">80%</span>
+        </div>
+        <input type="range" min="0" max="100" value="80" oninput="updateVal('hs', this.value)">
+    </div>
+
+    <!-- FOV ADJUST -->
+    <div class="control-group">
+        <div class="label-row">
+            <span>FOV (RAIO DE MIRA)</span>
+            <span id="val-fov">5</span>
+        </div>
+        <input type="range" min="1" max="10" value="5" oninput="updateVal('fov', this.value)">
+    </div>
+
+    <!-- RECOIL SECTION -->
+    <div class="control-group">
+        <div class="label-row">
+            <span>NO RECOIL / LINHA BALA</span>
+            <span id="status-recoil">OFF</span>
+        </div>
+        <button id="btn-recoil" class="switch-btn off" onclick="toggle('recoil')">ATIVAR</button>
+    </div>
+
+    <div class="footer">MODO IPHONE ATIVO • VERSÃO 11.0</div>
+</div>
+
+<script>
+    function toggle(type) {
+        const btn = document.getElementById('btn-' + type);
+        const status = document.getElementById('status-' + type);
+        
+        if (btn.classList.contains('off')) {
+            btn.classList.remove('off');
+            btn.classList.add('on');
+            btn.innerText = 'DESATIVAR';
+            status.innerText = 'ATIVADO';
+            status.style.color = '#00ff00';
+        } else {
+            btn.classList.remove('on');
+            btn.classList.add('off');
+            btn.innerText = 'ATIVAR';
+            status.innerText = 'DESATIVADO';
+            status.style.color = '#888';
+        }
+    }
+
+    function updateVal(type, val) {
+        const display = document.getElementById('val-' + type);
+        display.innerText = type === 'hs' ? val + '%' : val;
+    }
+</script>
+
+</body>
+</html>
